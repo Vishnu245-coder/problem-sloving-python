@@ -178,3 +178,49 @@
 #     return ans
 # print(largest_palindrome("racecar"))
 
+# Day - 16-12-26
+
+# def move_zeroes_end(arr):
+#     new_arr=[]
+#     n=len(arr)
+#     i=0
+#     count=0
+#     while(i<n):
+#         if arr[i]!=0:
+#             new_arr.append(arr[i])
+#         else:
+#             count+=1    
+#         i+=1
+#     for i in range(count):
+#         new_arr.append(0)
+#     return new_arr    
+# print(move_zeroes_end([1,2,0,4,0,3,0])) 
+
+
+# def move_zeroes_end_two_pointer(arr):
+#     n=len(arr)
+#     i=0
+#     while(i<n and arr[i]!=0):
+#         i+=1
+#     j=i+1     
+#     while (j<n and arr[j]==0):
+#         j+=1
+#     while (j<n):
+#         temp=arr[i]
+#         arr[i]=arr[j]
+#         arr[j]=temp
+#         while(i<n and arr[i]!=0):
+#             i+=1
+#         while (j<n and arr[j]==0):
+#             j+=1
+#     return arr 
+# print(move_zeroes_end_two_pointer([1,2,0,4,0,3,0]))            
+        
+
+def move_zeroes_nested_looops(arr):
+    for i in range(len(arr)):
+        for j in range(i+1,len(arr)):
+            if(arr[j]!=0 and arr[i]==0):
+                arr[i],arr[j]=arr[j],arr[i]
+    return arr
+print(move_zeroes_nested_looops([1,2,0,0,4,0,3,0]))                           
