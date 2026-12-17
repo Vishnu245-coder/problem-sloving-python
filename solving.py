@@ -224,3 +224,24 @@ def move_zeroes_nested_looops(arr):
                 arr[i],arr[j]=arr[j],arr[i]
     return arr
 print(move_zeroes_nested_looops([1,2,0,0,4,0,3,0]))                           
+
+
+# Trapping rain water 
+
+def trap_rain(arr):
+    left=0
+    right=len(arr)-1
+    left_max=0
+    right_max=0
+    ans=0
+    while left < right:
+        if arr[left] < arr[right]:
+            left_max=max(left_max,arr[left])
+            ans+=left_max-arr[left]
+            left+=1
+        else:
+            right_max=max(right_max,arr[right])
+            ans+=right_max-arr[right]
+            right-=1
+    return ans
+print(trap_rain([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]))
